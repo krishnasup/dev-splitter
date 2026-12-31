@@ -63,6 +63,10 @@ class _SplitLabScreenState extends State<SplitLabScreen> {
   }
 
   Future<void> _pickFromPhotos() async {
+    if (Platform.isMacOS || Platform.isWindows || Platform.isLinux) {
+      await _pickFromFiles();
+      return;
+    }
     final xfile = await _imagePicker.pickVideo(source: ImageSource.gallery);
     if (xfile == null) return;
     final imported = await widget.controller.importLocalVideo(
@@ -216,18 +220,20 @@ class _SplitLabScreenState extends State<SplitLabScreen> {
             const SizedBox(height: 16),
             Row(
               children: [
-                Expanded(
-                  child: _SourceBtn(
-                    icon: Icons.photo_library_rounded,
-                    label: 'Photos',
-                    onTap: _pickFromPhotos,
+                if (Platform.isIOS || Platform.isAndroid) ...[
+                  Expanded(
+                    child: _SourceBtn(
+                      icon: Icons.photo_library_rounded,
+                      label: 'Photos',
+                      onTap: _pickFromPhotos,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
+                  const SizedBox(width: 8),
+                ],
                 Expanded(
                   child: _SourceBtn(
                     icon: Icons.folder_open_rounded,
-                    label: 'Files',
+                    label: (Platform.isIOS || Platform.isAndroid) ? 'Files' : 'Choose Video',
                     onTap: _pickFromFiles,
                   ),
                 ),

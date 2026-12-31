@@ -144,7 +144,7 @@ class MediaEngineService {
       );
     }
 
-    if (Platform.isIOS) {
+    if (Platform.isIOS || Platform.isMacOS) {
       try {
         final res = await _channel.invokeMethod<Map<dynamic, dynamic>>(
           'saveToPhotos',
@@ -211,7 +211,7 @@ class MediaEngineService {
   }
 
   Future<void> openAppSettings() async {
-    if (Platform.isIOS) {
+    if (Platform.isIOS || Platform.isMacOS) {
       try {
         await _channel.invokeMethod<bool>('openAppSettings');
       } catch (_) {}
