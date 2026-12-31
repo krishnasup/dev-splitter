@@ -41,6 +41,7 @@ jobs:
         shell: pwsh
         run: |
           $releaseDir = "build/windows/x64/runner/Release"
+          Copy-Item "windows/README - How to Install on Windows.txt" "$releaseDir/README - How to Install on Windows.txt" -Force
           $zipName = "Dev-Splitter-v1.0.1-Windows-x64.zip"
           Compress-Archive -Path "$releaseDir/*" -DestinationPath $zipName -Force
           $hash = (Get-FileHash $zipName -Algorithm SHA256).Hash.ToLower()
