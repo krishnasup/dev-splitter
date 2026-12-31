@@ -110,8 +110,9 @@ bool ReadVideoStatsW(const std::wstring& path, int64_t* out_duration_ms,
 
   PROPVARIANT var;
   PropVariantInit(&var);
-  if (SUCCEEDED(reader->GetPresentationAttribute(MF_SOURCE_READER_MEDIASOURCE,
-                                                 MF_PD_DURATION, &var))) {
+  if (SUCCEEDED(reader->GetPresentationAttribute(
+          static_cast<DWORD>(MF_SOURCE_READER_MEDIASOURCE),
+          MF_PD_DURATION, &var))) {
     if (var.vt == VT_UI8) {
       *out_duration_ms = static_cast<int64_t>(var.uhVal.QuadPart / 10000ULL);
     } else if (var.vt == VT_I8) {
